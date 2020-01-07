@@ -21,7 +21,7 @@ install.packages(c("FLCore","FLFishery","FLasher","FLBRP","FLife","mydas"),
 
 A range of [tutorials](https://www.flr-project.org/doc/) are also available.
 
-The `mydas` package can be installed from this repository using `devtools` 
+The `mydas` package can be installed from this repository using `devtools` if you want the latest development version, e.g.
 
 ```{r}
 install.packages("devtools",dependencies=TRUE)
@@ -30,7 +30,9 @@ install.packages("devtools",dependencies=TRUE)
 ```{r}
 library(devtools)
 
-devtools::install_github("lauriekell/mydas-pkg")
+Sys.setenv(R_REMOTES_NO_ERRORS_FROM_WARNINGS="TRUE")
+
+devtools::install_github("flr/mydas")
 ```
 
 ## Libraries
