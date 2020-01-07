@@ -104,12 +104,33 @@ Then `lhPar` fills in missing values using life history theory, while quantities
 par=lhPar(lh)
 par
 ```
-
 The parameters can then be used by `lhEql` to simulate equilibrium dynamics by combining the spawner/yield per recruit relationships with a stock recruitment relationship, by creating an [`FLBRP` object](https://www.flr-project.org/doc/Reference_points_for_fisheries_management_with_FLBRP.html)
 
 ```{r}
 eq=lhEql(par)
+```
 
+The `FLBRP` object created has vectors for mass, maturity, natural mortality and selectivity-at-age
+
+```{r}
+sel<-function(x) 
+  catch.sel(x)%/%fapex(catch.sel(x))
+
+dat=FLQuants(eq,"Mass"=stock.wt,"M"=m,"Maturity"=mat,"Selectivity"=sel)
+
+res=ldply(dat,function(x) cast(as.data.frame(quantile(x,probs=c(0.025,0.25,0.5,0.75,0.975))),
+                               age~iter,value="data"))
+
+ggplot(res)+
+  geom_ribbon(aes(age,ymin=`25%`,ymax=`75%`),alpha=0.5,fill="red")+
+  geom_ribbon(aes(age,ymin=`2.5%`,ymax=`97.5%`),alpha=0.1,fill="red")+
+  geom_line(aes(age,`50%`))+
+  facet_wrap(~.id,scale="free")+
+  scale_x_continuous(limits=c(0,10))+
+  xlab("Age")+ylab("")
+```
+
+```{r}
 plot(eq,refpts="msy")
 ```
 
